@@ -96,8 +96,9 @@ A collaborative whiteboard built with React, Konva, and Yjs, with local persiste
 
 ## `06 // certifications`
 
-- **IBM** — AI Literacy
 - **Cisco** — Introduction to Cybersecurity
+- **IBM** — Cybersecurity Fundamentals
+- **IBM** — AI Literacy
 
 ## `07 // github_telemetry`
 
