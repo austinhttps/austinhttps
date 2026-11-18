@@ -17,6 +17,8 @@ Hey, I'm **Austin**, an Eagle Scout and cybersecurity student in **Raleigh, Nort
 
 Feel free to check out my experience and connect with me on [LinkedIn](https://www.linkedin.com/in/austinmirando/); I'd be happy to chat :-)
 
+Learn more about me on my [Portfolio](https://austinmirando.vercel.app) or keep scrolling:
+
 **Interests:** application security · ethical hacking · privacy-first AI · software development · leadership · Hackathons
 
 ```text
