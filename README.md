@@ -56,32 +56,6 @@ Learn more about me on my [Portfolio](https://austinmirando.vercel.app) or keep 
 
 ## `05 // selected_projects`
 
-<div align="center">
-
-<a href="https://github.com/austinhttps/MiteAI"><img src="https://raw.githubusercontent.com/austinhttps/MiteAI/main/src/MiteAI.App/icon.png" alt="MiteAI app icon" width="180" /></a>
-
-### [MiteAI](https://github.com/austinhttps/MiteAI)
-
-A native Windows assistant that runs local language models and a private knowledge base on-device.
-
-[![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white)](https://github.com/austinhttps/MiteAI) [![Privacy-first AI](https://img.shields.io/badge/On--device_AI-151515?style=flat-square&logo=windows&logoColor=white)](https://github.com/austinhttps/MiteAI) [![Stars](https://img.shields.io/github/stars/austinhttps/MiteAI?style=flat-square&logo=github)](https://github.com/austinhttps/MiteAI) [![Forks](https://img.shields.io/github/forks/austinhttps/MiteAI?style=flat-square&logo=github)](https://github.com/austinhttps/MiteAI) [![Commits](https://img.shields.io/github/commit-activity/t/austinhttps/MiteAI?style=flat-square&logo=github&label=commits)](https://github.com/austinhttps/MiteAI/commits/main)
-
-</div>
-
----
-
-<div align="center">
-
-<a href="https://github.com/austinhttps/kitchenrush"><img src="assets/kitchenrush-icon.svg" alt="Kitchen Rush app icon" width="180" /></a>
-
-### [Kitchen Rush](https://github.com/austinhttps/kitchenrush)
-
-A real-time cooperative cooking game with a Python server and browser clients.
-
-[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://github.com/austinhttps/kitchen-rush) [![Play](https://img.shields.io/badge/Live_demo-FFB7D5?style=flat-square&logo=vercel&logoColor=111111)](https://kitchen-rush-one.vercel.app) [![Stars](https://img.shields.io/github/stars/austinhttps/kitchen-rush?style=flat-square&logo=github)](https://github.com/austinhttps/kitchen-rush) [![Forks](https://img.shields.io/github/forks/austinhttps/kitchen-rush?style=flat-square&logo=github)](https://github.com/austinhttps/kitchen-rush) [![Commits](https://img.shields.io/github/commit-activity/t/austinhttps/kitchen-rush?style=flat-square&logo=github&label=commits)](https://github.com/austinhttps/kitchen-rush/commits/main)
-
-</div>
-
 ---
 
 <div align="center">
