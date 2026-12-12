@@ -1,15 +1,19 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useSyncExternalStore } from "react";
 import { portfolioData } from "@/data/portfolio";
+
+const emptySubscribe = () => () => {};
+const getYearSnapshot = () => new Date().getFullYear();
+const getServerYearSnapshot = () => 2026;
 
 export function Footer() {
   const { personal } = portfolioData;
-  const [year, setYear] = useState<number>(2026);
-
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+  const year = useSyncExternalStore(
+    emptySubscribe,
+    getYearSnapshot,
+    getServerYearSnapshot
+  );
 
   return (
     <footer className="pt-8 pb-28 border-t border-rose-100/70 dark:border-rose-950/40 text-xs font-mono text-slate-500 dark:text-slate-400">
