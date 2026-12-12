@@ -111,7 +111,7 @@ export function Navbar() {
           <div className="hidden sm:flex items-center gap-4 font-mono text-[11px]">
             <span className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              <span>Cybersecurity @ Wake Tech</span>
+              <span>Cybersecurity &amp; AI @ Wake Tech</span>
             </span>
             {time && (
               <>

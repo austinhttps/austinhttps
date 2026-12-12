@@ -65,6 +65,9 @@ export function ExperienceSection() {
           ))}
 
           {/* Education Row */}
+          <div className="pt-4 text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            Education
+          </div>
           {education.map((edu) => (
             <div
               key={edu.id}

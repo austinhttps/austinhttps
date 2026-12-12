@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { portfolioData } from "@/data/portfolio";
-import { FileText, Check, Copy, ArrowUpRight, Shield } from "lucide-react";
+import { Check, Copy, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export function HeroSection() {

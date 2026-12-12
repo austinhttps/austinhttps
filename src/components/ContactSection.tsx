@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { portfolioData } from "@/data/portfolio";
-import { ArrowUpRight, Send, Check, Loader2 } from "lucide-react";
+import { ArrowUpRight, Send, Loader2 } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/SocialIcons";
 
 export function ContactSection() {
@@ -62,7 +62,7 @@ export function ContactSection() {
     <section id="contact" className="py-24 border-t border-rose-100/70 dark:border-rose-950/40">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
-          <span className="text-rose-500 font-semibold">[06]</span>
+          <span className="text-rose-500 font-semibold">[05]</span>
           <span>GET IN TOUCH</span>
         </div>
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-4">

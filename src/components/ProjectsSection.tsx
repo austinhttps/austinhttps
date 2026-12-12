@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import { portfolioData, Project } from "@/data/portfolio";
-import { ArrowUpRight, Layers, Radio } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/SocialIcons";
 
 export function ProjectsSection() {
   const { projects } = portfolioData;
   const [filter, setFilter] = useState<string>("All");
 
-  const tags = ["All", "Go", "Next.js", "React", "Kafka", "PostgreSQL"];
+  const tags = ["All", "AI", "TypeScript", "React", "Python", "Leadership"];
 
   const filteredProjects =
     filter === "All"
@@ -61,7 +61,7 @@ export function ProjectsSection() {
                   <span className="flex items-center gap-2">
                     <span className="text-rose-400 font-semibold">0{index + 1}</span>
                     <span className="text-slate-300 dark:text-slate-700">•</span>
-                    <span>{project.featured ? "PRODUCTION LAUNCH" : "OPEN SOURCE"}</span>
+                    <span>{project.category || (project.featured ? "FEATURED" : "PROJECT")}</span>
                   </span>
 
                   {project.metrics && (
