@@ -103,11 +103,11 @@ export const portfolioData: PortfolioData = {
       "I'm seeking cybersecurity and software engineering internships, externships, and collaborative projects where I can contribute to resilient systems and learn from experienced practitioners.",
     ].join("\n\n"),
     resumeUrl: "https://linkedin.com/in/austinmirando/",
-    contactEmail: "austinjmirando@gmail.com",
+    contactEmail: "contact@austinmirando.com",
     socials: {
       github: "https://github.com/austinhttps",
       linkedin: "https://linkedin.com/in/austinmirando/",
-      email: "mailto:austinjmirando@gmail.com",
+      email: "mailto:contact@austinmirando.com",
     },
   },
   skills: [
