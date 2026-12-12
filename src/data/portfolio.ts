@@ -3,6 +3,8 @@ export interface Project {
   title: string;
   description: string;
   longDescription?: string;
+  category?: string;
+  period?: string;
   tags: string[];
   featured?: boolean;
   demoUrl?: string;
@@ -19,6 +21,14 @@ export interface Certification {
   expiryDate?: string;
   credentialUrl?: string;
   badgeIcon?: string;
+}
+
+export interface Award {
+  id: string;
+  name: string;
+  issuer: string;
+  date: string;
+  credentialUrl?: string;
 }
 
 export interface Experience {
@@ -74,6 +84,7 @@ export interface PortfolioData {
   skills: SkillCategory[];
   projects: Project[];
   certifications: Certification[];
+  awards: Award[];
   experience: Experience[];
   education: Education[];
   blogPosts: BlogPost[];
@@ -83,15 +94,14 @@ export const portfolioData: PortfolioData = {
   personal: {
     name: "Austin Mirando",
     handle: "austinhttps",
-    headline: "Cybersecurity Student & Eagle Scout",
+    headline: "Cybersecurity & AI Student",
     location: "Raleigh, NC",
-    bio: `My background is in project management, public relations, and stakeholder communications within a national youth development organization.
-
-        I’ve led large-scale projects, coordinated outreach campaigns, and worked across teams to improve operations and meet shared goals. Those experiences have shaped my approach to leadership: support the people around me, communicate clearly, and follow through.
-
-        I’m currently pursuing an Associate in Arts (AA) at Wake Technical Community College and plan to continue toward a bachelor’s degree in cybersecurity at the University of North Carolina Wilmington (UNCW). My goal is to bring my leadership and risk management experience into information security, with a focus on security awareness, compliance, and protecting organizational systems and data.
-
-        I bring experience in public speaking, technical communication, and operational planning. I’m also building hands-on skills in networking, systems security, and security compliance as I prepare for a career in cybersecurity.`,
+    bio: [
+      "I'm a dual-enrolled Associate in Arts student at Wake Technical Community College (Expected May 2028) and high school student at Buckhorn Preserve Academy (Expected May 2027), planning to pursue a bachelor's degree in cybersecurity. My technical focus spans network security, threat detection, and applied artificial intelligence.",
+      "At Wake Tech, I serve as AI Club Secretary and an AI Workstream member for Communication, Awareness and Events, collaborating on technical builds and competitions including CampusCompass AI, Scribblboard, and RoboUI. I am also a recipient of Wake Tech's First Place: AI in the Cloud and Communication & Storytelling Award.",
+      "Outside the classroom, I serve as a National Key Volunteer and Regional Vice President of Training for the Order of the Arrow, Scouting America, and have earned Eagle Scout and Vigil Honor recognition. Those roles shaped how I approach engineering: plan operations carefully, communicate clearly, and keep teams aligned.",
+      "I'm seeking cybersecurity and software engineering internships, externships, and collaborative projects where I can contribute to resilient systems and learn from experienced practitioners.",
+    ].join("\n\n"),
     resumeUrl: "https://linkedin.com/in/austinmirando/",
     contactEmail: "austinjmirando@gmail.com",
     socials: {
@@ -102,55 +112,132 @@ export const portfolioData: PortfolioData = {
   },
   skills: [
     {
-      title: "Security & Core Concepts",
+      title: "Cybersecurity & Leadership",
       skills: [
-        { name: "Application Security" },
+        { name: "Cybersecurity" },
+        { name: "Artificial Intelligence" },
         { name: "Network Security" },
         { name: "Threat Analysis" },
-        { name: "Penetration Testing Basics" },
-        { name: "Cryptography & Auth" },
         { name: "Privacy-First Systems" },
-        { name: "AI Security" },
+        { name: "Project Management" },
+        { name: "Strategic Planning" },
+        { name: "Public Speaking" },
+        { name: "Leadership" },
+        { name: "Emergency Preparedness" },
       ],
     },
     {
       title: "Languages & Runtimes",
       skills: [
+        { name: "Python" },
         { name: "TypeScript" },
         { name: "JavaScript" },
-        { name: "Python" },
-        { name: "C#" },
-        { name: "HTML5 / CSS3" },
+        { name: "Node.js" },
         { name: "SQL" },
+        { name: "HTML / CSS" },
+        { name: "YAML" },
+        { name: "C#" },
       ],
     },
     {
-      title: "Frontend & Interactive",
+      title: "Cloud, Systems & Tools",
       skills: [
-        { name: "Next.js" },
-        { name: "React" },
-        { name: "Tailwind CSS" },
-        { name: "Three.js" },
-      ],
-    },
-    {
-      title: "Tools, Systems & DevOps",
-      skills: [
-        { name: "Antigravity / Codex" },
-        { name: "Git & GitHub Actions" },
-        { name: "Linux / Bash" },
-        { name: "Docker" },
-        { name: "Wireshark / Nmap" },
-        { name: "Yjs / WebSockets" },
+        { name: "Linux" },
+        { name: "Git" },
+        { name: "AWS" },
+        { name: "GCP" },
+        { name: "Cloudflare" },
+        { name: "DigitalOcean" },
         { name: "Vercel" },
+        { name: "Docker" },
+        { name: "Ollama" },
+        { name: "Gemini" },
+        { name: "Antigravity" },
+        { name: "Codex" },
+        { name: "VS Code" },
+        { name: "Asana" },
+        { name: "Notion" },
+      ],
+    },
+    {
+      title: "Frameworks & Libraries",
+      skills: [
+        { name: "React" },
+        { name: "Next.js" },
+        { name: "Tailwind CSS" },
+        { name: "Konva / Yjs" },
+        { name: "WebSockets" },
+        { name: "Wireshark / Nmap" },
       ],
     },
   ],
   projects: [
     {
       id: "project-1",
+      title: "CampusCompass AI",
+      category: "COLLEGIATE AI",
+      period: "Sept 2026 — Nov 2026",
+      description:
+        "AI academic planning tool built at Wake Technical Community College to turn disparate course syllabi and variable work shift schedules into practical weekly study plans for community college students.",
+      tags: ["AI", "Product Design", "Education Tech", "Wake Tech"],
+      featured: true,
+      demoUrl: "https://campuscompass-ai.github.io/campuscompass-ai/",
+      metrics: "Wake Tech • Sept–Nov 2026",
+    },
+    {
+      id: "project-2",
+      title: "Scribblboard — Real-Time Collaborative Canvas",
+      category: "PERSONAL PROJECT",
+      period: "Sept 2026 — Present",
+      description:
+        "Collaborative whiteboard web application built with React, Konva, and Yjs CRDT synchronization with local IndexedDB persistence and low-latency drawing.",
+      tags: ["TypeScript", "React", "Konva", "Yjs", "WebSockets"],
+      featured: true,
+      demoUrl: "https://scribblboard.vercel.app",
+      githubUrl: "https://github.com/austinhttps/scribblboard",
+      metrics: "Sept 2026 — Present",
+    },
+    {
+      id: "project-3",
+      title: "RoboUI — Hacktoberfest Hack Day @ NC State",
+      category: "HACKATHON",
+      period: "Oct 2026",
+      description:
+        "Hackathon submission built during Hacktoberfest Hack Day Raleigh hosted by Hack_NCState and the Applied AI Club at NC State.",
+      tags: ["AI", "UI/UX", "Hackathon"],
+      featured: true,
+      demoUrl:
+        "https://www.mlh.com/events/hacktoberfest-hack-day-raleigh-x-hack_ncstate-applied-ai-club-at-nc-state/submissions/01a19342-a9d6-7c5a-0037-d4288f555f3a",
+      metrics: "Oct 2026",
+    },
+    {
+      id: "project-4",
+      title: "Eagle Innovation Challenge",
+      category: "COLLEGIATE",
+      period: "Nov 2026 — Present",
+      description:
+        "Ongoing collegiate innovation and venture challenge project at Wake Technical Community College.",
+      tags: ["AI", "Innovation", "Wake Tech"],
+      featured: false,
+      metrics: "Nov 2026 — Present",
+    },
+    {
+      id: "project-5",
+      title: "Eagle Scout Service Project — Bat Conservation Houses",
+      category: "LEADERSHIP",
+      period: "Jan 2023 — Oct 2023",
+      description:
+        "Led the design, build, and installation of two predator-proof bat conservation houses for a local park, engineered 12 feet high facing southeast with thermal heat-retaining features, while supervising volunteers and coordinating site permissions with the local Community Service District.",
+      tags: ["Leadership", "Project Management", "Scouting"],
+      featured: false,
+      metrics: "Jan–Oct 2023",
+    },
+    {
+      id: "project-6",
       title: "MiteAI — On-Device Private Intelligence",
-      description: "Native Windows assistant engineered to execute local language models and an on-device private knowledge base with zero telemetry and complete data isolation.",
+      category: "OPEN SOURCE",
+      description:
+        "Native Windows assistant engineered to execute local language models and an on-device private knowledge base with zero telemetry and complete data isolation.",
       tags: ["C#", ".NET", "Local LLMs", "Windows", "Privacy AI"],
       featured: true,
       demoUrl: "https://github.com/austinhttps/miteai",
@@ -158,41 +245,37 @@ export const portfolioData: PortfolioData = {
       metrics: "100% On-Device",
     },
     {
-      id: "project-2",
-      title: "ScribblBoard — Real-Time Collaborative Canvas",
-      description: "Multiplayer-ready collaborative whiteboard utilizing React, Konva, and Yjs CRDT synchronization with local persistence and low-latency drawing capabilities.",
-      tags: ["TypeScript", "React", "Konva", "Yjs", "WebSockets"],
-      featured: true,
-      demoUrl: "https://scribblboard.vercel.app",
-      githubUrl: "https://github.com/austinhttps/scribblboard",
-      metrics: "CRDT Sync",
-    },
-    {
-      id: "project-3",
-      title: "Kitchen Rush — Cooperative Multiplayer Simulator",
-      description: "Fast-paced cooperative cooking game featuring an asynchronous Python game server communicating with browser-based interactive client sessions.",
-      tags: ["Python", "JavaScript", "WebSockets", "Game Design"],
-      featured: true,
-      demoUrl: "https://kitchen-rush-one.vercel.app",
-      githubUrl: "https://github.com/austinhttps/kitchenrush",
-      metrics: "3D Canvas",
-    },
-    {
-      id: "project-4",
-      title: "PixelMirror — Win11<>Andriod Mirroring System",
-      description: "A WinUI and APK application designed to connect Pixel phones to Windows computers.",
-      tags: ["C++", "Kotlin", "Dart", "Python", "Windows", "CMake", "C", "Andriod"],
-      featured: true,
+      id: "project-7",
+      title: "PixelMirror — Win11<>Android Mirroring System",
+      category: "OPEN SOURCE",
+      description:
+        "A WinUI and APK application designed to connect Pixel phones to Windows computers.",
+      tags: ["C++", "Kotlin", "Dart", "Python", "Windows", "CMake", "C", "Android"],
+      featured: false,
       demoUrl: "https://github.com/austinhttps/pixelmirror",
       githubUrl: "https://github.com/austinhttps/pixelmirror",
       metrics: "Cross-Platform",
     },
     {
-      id: "project-5",
+      id: "project-8",
+      title: "Kitchen Rush — Cooperative Multiplayer Simulator",
+      category: "OPEN SOURCE",
+      description:
+        "Fast-paced cooperative cooking game featuring an asynchronous Python game server communicating with browser-based interactive client sessions.",
+      tags: ["Python", "JavaScript", "WebSockets", "Game Design"],
+      featured: false,
+      demoUrl: "https://kitchen-rush-one.vercel.app",
+      githubUrl: "https://github.com/austinhttps/kitchenrush",
+      metrics: "WebSockets",
+    },
+    {
+      id: "project-9",
       title: "Atmosphere — Lightweight Weather Web Application",
-      description: "A modern, responsive, mobile-first weather web application powered by the free Open-Meteo API. Built with Vanilla JavaScript (ESModules), Vite, and Vitest.",
+      category: "OPEN SOURCE",
+      description:
+        "A modern, responsive, mobile-first weather web application powered by the free Open-Meteo API. Built with Vanilla JavaScript (ESModules), Vite, and Vitest.",
       tags: ["API", "JavaScript", "Open-Meteo", "Vite", "HTML", "CSS", "Responsive"],
-      featured: true,
+      featured: false,
       demoUrl: "https://atmosphere.vercel.app",
       githubUrl: "https://github.com/austinhttps/atmosphere",
       metrics: "Open-Meteo API",
@@ -201,81 +284,186 @@ export const portfolioData: PortfolioData = {
   certifications: [
     {
       id: "cert-1",
-      name: "Eagle Scout",
-      issuer: "Scouting America (BSA)",
-      issueDate: "Earned",
-      credentialUrl: "https://www.credly.com/badges/843da9f2-9957-4c54-9010-62336c5a0cb7",
+      name: "Cybersecurity Fundamentals",
+      issuer: "IBM",
+      issueDate: "Completed",
     },
     {
       id: "cert-2",
-      name: "Vigil Honor",
-      issuer: "Order of the Arrow, Scouting America",
-      issueDate: "Awarded",
-      credentialUrl: "https://oa-scouting.org/about/membership",
+      name: "AI Literacy",
+      issuer: "IBM",
+      issueDate: "Completed",
+    },
+    {
+      id: "cert-3",
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco",
+      issueDate: "Completed",
     },
     {
       id: "cert-4",
-      name: "National Leadership Seminar (NLS)",
-      issuer: "Order of the Arrow, Scouting America",
+      name: "Lifeguard",
+      issuer: "American Red Cross",
       issueDate: "Completed",
-      credentialUrl: "https://oa-scouting.org/training/national-leadership-seminar",
+    },
+    {
+      id: "cert-5",
+      name: "Rescue Scuba Diver",
+      issuer: "PADI",
+      issueDate: "Completed",
+    },
+    {
+      id: "cert-6",
+      name: "CompTIA Security+",
+      issuer: "CompTIA",
+      issueDate: "In Progress",
+    },
+    {
+      id: "cert-7",
+      name: "CompTIA Network+",
+      issuer: "CompTIA",
+      issueDate: "In Progress",
+    },
+    {
+      id: "cert-8",
+      name: "CompTIA Tech+",
+      issuer: "CompTIA",
+      issueDate: "In Progress",
+    },
+    {
+      id: "cert-9",
+      name: "CCST Cybersecurity",
+      issuer: "Cisco",
+      issueDate: "In Progress",
+    },
+    {
+      id: "cert-10",
+      name: "CS50 Cybersecurity",
+      issuer: "HarvardX",
+      issueDate: "In Progress",
+    },
+  ],
+  awards: [
+    {
+      id: "award-1",
+      name: "First Place: AI in the Cloud",
+      issuer: "Wake Technical Community College",
+      date: "Nov 2026",
+    },
+    {
+      id: "award-2",
+      name: "Communication & Storytelling Award",
+      issuer: "Wake Technical Community College",
+      date: "Nov 2026",
+    },
+    {
+      id: "award-3",
+      name: "Vigil Honor",
+      issuer: "Order of the Arrow, Scouting America",
+      date: "Oct 2025",
+      credentialUrl: "https://oa-scouting.org/about/membership",
+    },
+    {
+      id: "award-4",
+      name: "Eagle Scout",
+      issuer: "Scouting America",
+      date: "Dec 2023",
+      credentialUrl: "https://www.credly.com/badges/843da9f2-9957-4c54-9010-62336c5a0cb7",
     },
   ],
   experience: [
     {
       id: "exp-1",
-      role: "Section Vice Chief of Training",
-      company: "Order of the Arrow — Section E8",
-      location: "Hybrid, NC",
-      period: "2025 — Present",
+      role: "AI Club Secretary",
+      company: "Wake Technical Community College",
+      location: "Raleigh, NC (Hybrid)",
+      period: "Oct 2026 — Present",
       description: [
-        "Direct and manage sectional training initiatives and leadership development across multiple lodges in North Carolina.",
-        "Oversee the Order of the Arrow Experience (OAX) and training syllabi delivery at regional conclaves for hundreds of attendees.",
-        "Collaborate with youth leadership and adult advisors to maintain high-impact curriculum standards and communications.",
+        "Record meeting minutes documenting club discussions, decisions, and action items.",
+        "Manage member communications, announcements, and onboarding forms to support club operations.",
+        "Coordinate and present at AI Club events to engage students in artificial intelligence.",
       ],
-      skills: ["Leadership Development", "Public Speaking", "Instructional Design", "Event Operations"],
+      skills: ["Artificial Intelligence", "Event Coordination", "Documentation", "Public Speaking"],
     },
     {
       id: "exp-2",
-      role: "National Subcommittee Member",
-      company: "Order of the Arrow, Scouting America",
-      location: "US",
-      period: "2024 — Present",
+      role: "AI Workstream for Communication, Awareness and Events Member",
+      company: "Wake Technical Community College",
+      location: "Raleigh, NC (Hybrid)",
+      period: "Nov 2026 — Present",
       description: [
-        "Provide year-round support for brand strategy for all of the Order of the Arrow's subbrands, releasing to 90,000+ members.",
-        "Served on communications and technical staff for the National Order of the Arrow Conference (NOAC) and Operation Arrow.",
-        "Supported media operations, digital content distribution, and national attendee engagement systems.",
+        "Support AI communication, campus awareness initiatives, and event planning across Wake Technical Community College.",
       ],
-      skills: ["Digital Communications", "Event Tech", "Technical Writing", "Team Coordination"],
+      skills: ["Artificial Intelligence", "Stakeholder Communication", "Event Planning"],
     },
     {
       id: "exp-3",
-      role: "Cybersecurity Student",
-      company: "Independent Projects & Hackathons",
-      location: "Raleigh, NC",
-      period: "2026 — Present",
+      role: "Regional Vice President of Training",
+      company: "Order of the Arrow, Scouting America",
+      location: "Hybrid",
+      period: "Jan 2025 — Present",
       description: [
-        "Developed full-stack web applications, real-time multiplayer canvases, and privacy-preserving tools.",
-        "Participated in collegiate hackathon initiatives such as Hack Days & AI development competitions.",
-        "Conducted security analysis, local AI inference experiments, and secure web interface development.",
+        "Direct the Order of the Arrow Experience (OAX) interactive exhibition and training seminar for a regional conference of 1,000+ attendees.",
+        "Manage a diverse portfolio of exhibitors and subject matter experts delivering transferable leadership workshops.",
+        "Lead a dedicated operations team and develop resource toolkits to maintain safety standards and seamless event delivery.",
       ],
-      skills: ["TypeScript", "Next.js", "Python", "C#", "Network Security", "Cybersecurity", "AI"],
+      skills: ["Leadership", "Strategic Planning", "Project Management", "Public Speaking"],
+    },
+    {
+      id: "exp-4",
+      role: "National Key Volunteer",
+      company: "Order of the Arrow, Scouting America",
+      location: "Hybrid",
+      period: "Jan 2024 — Present",
+      description: [
+        "Lead the Partner Pillar for the National Communications Committee, directing sub-brand management and strategic outreach.",
+        "Manage a cross-functional team of strategists on annual and quarterly marketing plans, resource allocation, and brand guideline reviews.",
+        "Support national communications and event media operations for the National Order of the Arrow Conference (NOAC) and Operation Arrow.",
+      ],
+      skills: ["Strategic Planning", "Brand Strategy", "Stakeholder Communication", "Team Coordination"],
+    },
+    {
+      id: "exp-5",
+      role: "Lifeguard Assistant Manager",
+      company: "Wendell Swim Club",
+      location: "Wendell, NC (On-site)",
+      period: "May 2025 — Sept 2026",
+      description: [
+        "Progressed from Lifeguard (May–Sept 2025) to Lifeguard Assistant Manager (May–Sept 2026), helping lead the lifeguard team in active pool surveillance and accident prevention.",
+        "Enforced facility safety rules, provided first aid and member check-in/customer service, and supported party operations.",
+        "Maintained water chemistry, pool deck cleanliness, and facility safety standards.",
+      ],
+      skills: ["Emergency Preparedness", "Team Leadership", "Safety Compliance", "Customer Service"],
+    },
+    {
+      id: "exp-6",
+      role: "National Venturing Social Media Lead",
+      company: "Scouting America",
+      location: "Hybrid",
+      period: "Dec 2023 — Dec 2025",
+      description: [
+        "Collaborated with Scouting America's National Venturing Committee and stakeholders to plan multi-platform social media campaigns.",
+        "Published annual content calendars, reviewed engagement analytics, created campaign copy and designs, and managed community responses.",
+      ],
+      skills: ["Digital Communications", "Content Strategy", "Analytics", "Stakeholder Alignment"],
     },
   ],
   education: [
     {
       id: "edu-1",
-      degree: "AI Club Secretary",
-      institution: "Wake Technical Community College",
-      period: "Enrolled",
-      details: "Study in network defense, ethical hacking, digital forensics, operating system security, and scripting.",
+      degree: "Associate in Arts (Dual Enrollment)",
+      institution: "Wake Technical Community College, Raleigh, NC",
+      period: "Expected May 2028",
+      details:
+        "Relevant Activities: AI Club, Cybersecurity Club, Programming Club, Debate Club, Eagle Innovation Challenge",
     },
     {
       id: "edu-2",
-      degree: "Associate in Arts (AA)",
-      institution: "Wake Technical Community College",
-      period: "CCP Program via Dual Enrollment",
-      details: "Completing collegiate general education core curriculum concurrently while graduating high school",
+      degree: "High School Diploma",
+      institution: "Buckhorn Preserve Academy, Middlesex, NC",
+      period: "Expected May 2027",
+      details:
+        "Completed concurrently alongside Dual Enrollment coursework at Wake Technical Community College.",
     },
   ],
   blogPosts: [
