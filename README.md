@@ -82,14 +82,16 @@ Collaborative whiteboard web application built with React, Konva, and Yjs CRDT s
 
 | Project | Category | Summary | Links |
 | :--- | :--- | :--- | :--- |
+| **NDR & Encrypted Botnet Fingerprinting** | Cybersecurity Capstone | Hybrid Cowrie honeypot + passive Zeek/HASSH NDR system detecting automated botnets from encrypted metadata. | [GitHub](https://github.com/austinhttps/ndrcapstone) |
+| **Wazuh SOC & SIEM Home Lab** | Cybersecurity Lab | Reproducible single-node Wazuh 4.9 + Docker Compose SOC/SIEM lab mapped to MITRE ATT&CK v14.1. | [GitHub](https://github.com/austinhttps/Wazuh-SOC-Lab) |
 | **CampusCompass AI** | Collegiate AI (`Sept–Nov 2026`) | AI academic planning tool built at Wake Tech turning course syllabi and shift schedules into weekly study plans. | [Live Showcase](https://campuscompass-ai.github.io/campuscompass-ai/) |
-| **RoboUI** | Hackathon (`Oct 2026`) | Built during Hacktoberfest Hack Day Raleigh hosted by Hack_NCState and the Applied AI Club at NC State. | [MLH Submission](https://www.mlh.com/events/hacktoberfest-hack-day-raleigh-x-hack_ncstate-applied-ai-club-at-nc-state/submissions/01a19342-a9d6-7c5a-0037-d4288f555f3a) |
+| **RoboUI** | Hackathon (`Oct 2026`) | On-device sketch-to-code web generator built during Hacktoberfest Hack Day Raleigh at NC State. | [GitHub](https://github.com/austinhttps/roboui) · [MLH Submission](https://www.mlh.com/events/hacktoberfest-hack-day-raleigh-x-hack_ncstate-applied-ai-club-at-nc-state/submissions/01a19342-a9d6-7c5a-0037-d4288f555f3a) |
 | **MiteAI** | Open Source | Native Windows assistant for running local LLMs and an on-device private knowledge base with zero telemetry. | [GitHub](https://github.com/austinhttps/miteai) |
 | <img src="assets/kitchenrush-icon.svg" alt="" width="14" /> **Kitchen Rush** | Open Source | Cooperative multiplayer cooking simulator with an async Python WebSocket server and browser client. | [GitHub](https://github.com/austinhttps/kitchenrush) · [Live Demo](https://kitchenrush.austinmirando.com) |
 | **PixelMirror** | Open Source | WinUI and Android APK system designed to connect Pixel phones to Windows 11 computers. | [GitHub](https://github.com/austinhttps/pixelmirror) |
 | **Atmosphere** | Open Source | Lightweight, mobile-first weather web app powered by Open-Meteo, Vanilla JS, Vite, and Vitest. | [GitHub](https://github.com/austinhttps/atmosphere) · [Live Demo](http://atmosphere.austinmirando.com/) |
 | **Eagle Innovation Challenge** | Collegiate (`Nov 2026 — Present`) | Ongoing collegiate innovation and venture challenge project at Wake Technical Community College. | — |
-| **Eagle Scout Service Project** | Leadership (`Jan–Oct 2023`) | Designed, built, and installed two predator-proof bat conservation houses in a local park with CSD coordination. | [Project Page](https://eagle.austinmirando.com) |
+| **Eagle Scout Service Project** | Leadership (`Jan–Oct 2023`) | Designed, built, and installed two predator-proof bat conservation houses in a local park with CSD coordination. | [GitHub](https://github.com/austinhttps/gonebatty-eaglescout) · [Project Page](https://eagle.austinmirando.com) |
 
 ## `05 // certifications_&_awards`
 

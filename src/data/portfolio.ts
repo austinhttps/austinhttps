@@ -173,13 +173,41 @@ export const portfolioData: PortfolioData = {
   ],
   projects: [
     {
+      id: "project-ndr",
+      title: "NDR & Encrypted Botnet Fingerprinting",
+      category: "CYBERSECURITY CAPSTONE",
+      description:
+        "Hybrid build-and-study Network Detection and Response capstone investigating whether automated botnet activity can be detected solely from encrypted network metadata without inspecting decrypted payloads.",
+      longDescription:
+        "Runs two simultaneous sensors on an isolated cloud host to produce verified ground-truth labels: a Cowrie honeypot decoy layer on TCP/22 capturing attacker credentials and commands, paired with a passive Zeek + HASSH NDR sensor recording encrypted flow metadata (conn.log) and SSH handshake fingerprints (ssh.log).",
+      tags: ["Cybersecurity", "Python", "Network Security", "Threat Detection", "Systems"],
+      featured: true,
+      githubUrl: "https://github.com/austinhttps/ndrcapstone",
+      metrics: "Zeek + Cowrie + HASSH",
+    },
+    {
+      id: "project-wazuh",
+      title: "Wazuh SOC & SIEM Home Lab",
+      category: "CYBERSECURITY LAB",
+      description:
+        "Reproducible Security Operations Center (SOC) and SIEM home lab built on single-node Wazuh 4.9 and Docker Compose for detection engineering, adversary emulation, and incident response validation.",
+      longDescription:
+        "Containerized mini-SIEM environment mapped to MITRE ATT&CK v14.1 for testing custom detection rules, simulating adversary techniques, and validating automated active-defense workflows.",
+      tags: ["Cybersecurity", "Docker", "SIEM", "Systems"],
+      featured: true,
+      githubUrl: "https://github.com/austinhttps/Wazuh-SOC-Lab",
+      metrics: "Wazuh 4.9 • MITRE ATT&CK",
+    },
+    {
       id: "project-1",
       title: "CampusCompass AI",
       category: "COLLEGIATE AI",
       period: "Sept 2026 — Nov 2026",
       description:
         "AI academic planning tool built at Wake Technical Community College to turn disparate course syllabi and variable work shift schedules into practical weekly study plans for community college students.",
-      tags: ["AI", "Product Design", "Education Tech", "Wake Tech"],
+      longDescription:
+        "Ingests disparate course syllabi and variable student work shifts to generate actionable weekly study schedules tailored for community college students balancing classes and employment.",
+      tags: ["AI", "Web", "Product Design", "Education Tech", "Wake Tech"],
       featured: true,
       demoUrl: "https://campuscompass-ai.github.io/campuscompass-ai/",
       metrics: "Wake Tech • Sept–Nov 2026",
@@ -191,7 +219,9 @@ export const portfolioData: PortfolioData = {
       period: "Sept 2026 — Present",
       description:
         "Collaborative whiteboard web application built with React, Konva, and Yjs CRDT synchronization with local IndexedDB persistence and low-latency drawing.",
-      tags: ["TypeScript", "React", "Konva", "Yjs", "WebSockets"],
+      longDescription:
+        "Built with React 19, Konva.js canvas rendering, Yjs CRDT conflict-free state resolution, and y-indexeddb local-first persistence with an architecture ready for real-time multiplayer collaboration.",
+      tags: ["TypeScript", "React", "Web", "Konva", "Yjs", "WebSockets"],
       featured: true,
       demoUrl: "https://scribblboard.vercel.app",
       githubUrl: "https://github.com/austinhttps/scribblboard",
@@ -204,10 +234,13 @@ export const portfolioData: PortfolioData = {
       period: "Oct 2026",
       description:
         "Hackathon submission built during Hacktoberfest Hack Day Raleigh hosted by Hack_NCState and the Applied AI Club at NC State.",
-      tags: ["AI", "UI/UX", "Hackathon"],
+      longDescription:
+        "On-device sketch-to-code web generator built during Hacktoberfest Hack Day Raleigh hosted by Hack_NCState and the Applied AI Club at NC State.",
+      tags: ["AI", "Web", "UI/UX", "Hackathon"],
       featured: true,
       demoUrl:
         "https://www.mlh.com/events/hacktoberfest-hack-day-raleigh-x-hack_ncstate-applied-ai-club-at-nc-state/submissions/01a19342-a9d6-7c5a-0037-d4288f555f3a",
+      githubUrl: "https://github.com/austinhttps/roboui",
       metrics: "Oct 2026",
     },
     {
@@ -228,9 +261,12 @@ export const portfolioData: PortfolioData = {
       period: "Jan 2023 — Oct 2023",
       description:
         "Led the design, build, and installation of two predator-proof bat conservation houses for a local park, engineered 12 feet high facing southeast with thermal heat-retaining features, while supervising volunteers and coordinating site permissions with the local Community Service District.",
+      longDescription:
+        "Engineered two predator-proof bat conservation houses elevated 12 feet high facing southeast with thermal heat-retaining features, while supervising a volunteer crew on material preparation and installation and coordinating site permissions with the local Community Service District.",
       tags: ["Leadership", "Project Management", "Scouting"],
       featured: false,
       demoUrl: "https://eagle.austinmirando.com",
+      githubUrl: "https://github.com/austinhttps/gonebatty-eaglescout",
       metrics: "Jan–Oct 2023",
     },
     {
@@ -239,7 +275,9 @@ export const portfolioData: PortfolioData = {
       category: "OPEN SOURCE",
       description:
         "Native Windows assistant engineered to execute local language models and an on-device private knowledge base with zero telemetry and complete data isolation.",
-      tags: ["C#", ".NET", "Local LLMs", "Windows", "Privacy AI"],
+      longDescription:
+        "Native Windows 11 assistant running local language models and a private on-device knowledge base with zero cloud telemetry and strict data isolation.",
+      tags: ["AI", "Systems", "C#", ".NET", "Local LLMs", "Windows", "Privacy AI"],
       featured: true,
       demoUrl: "https://github.com/austinhttps/miteai",
       githubUrl: "https://github.com/austinhttps/miteai",
@@ -251,7 +289,7 @@ export const portfolioData: PortfolioData = {
       category: "OPEN SOURCE",
       description:
         "A WinUI and APK application designed to connect Pixel phones to Windows computers.",
-      tags: ["C++", "Kotlin", "Dart", "Python", "Windows", "CMake", "C", "Android"],
+      tags: ["Systems", "C++", "Kotlin", "Dart", "Python", "Windows", "CMake", "C", "Android"],
       featured: false,
       demoUrl: "https://github.com/austinhttps/pixelmirror",
       githubUrl: "https://github.com/austinhttps/pixelmirror",
@@ -263,7 +301,9 @@ export const portfolioData: PortfolioData = {
       category: "OPEN SOURCE",
       description:
         "Fast-paced cooperative cooking game featuring an asynchronous Python game server communicating with browser-based interactive client sessions.",
-      tags: ["Python", "JavaScript", "WebSockets", "Game Design"],
+      longDescription:
+        "Real-time cooperative kitchen simulator featuring an async Python WebSocket game server, interactive browser client sessions, optional bots, and guided demos.",
+      tags: ["Python", "Web", "JavaScript", "WebSockets", "Game Design"],
       featured: false,
       demoUrl: "https://kitchenrush.austinmirando.com",
       githubUrl: "https://github.com/austinhttps/kitchenrush",
@@ -275,7 +315,7 @@ export const portfolioData: PortfolioData = {
       category: "OPEN SOURCE",
       description:
         "A modern, responsive, mobile-first weather web application powered by the free Open-Meteo API. Built with Vanilla JavaScript (ESModules), Vite, and Vitest.",
-      tags: ["API", "JavaScript", "Open-Meteo", "Vite", "HTML", "CSS", "Responsive"],
+      tags: ["Web", "API", "JavaScript", "Open-Meteo", "Vite", "HTML", "CSS", "Responsive"],
       featured: false,
       demoUrl: "http://atmosphere.austinmirando.com/",
       githubUrl: "https://github.com/austinhttps/atmosphere",
