@@ -10,10 +10,11 @@ export function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", botcheck: false });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (formData.botcheck) return;
     if (!formData.name || !formData.email || !formData.message) return;
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
@@ -40,6 +41,7 @@ export function ContactSection() {
           message: formData.message,
           subject: `Portfolio Message from ${formData.name}`,
           from_name: "Portfolio Contact Form",
+          botcheck: false,
         }),
       });
 
@@ -47,7 +49,7 @@ export function ContactSection() {
 
       if (response.ok && data.success) {
         setSubmitted(true);
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", message: "", botcheck: false });
       } else {
         setErrorMessage(data.message || "Failed to deliver message. Please try again or email directly.");
       }
@@ -121,6 +123,16 @@ export function ContactSection() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-3.5">
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={formData.botcheck}
+                  onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
+                  className="hidden"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div>
                   <input
                     type="text"

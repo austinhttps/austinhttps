@@ -9,10 +9,14 @@ export function HeroSection() {
   const { personal } = portfolioData;
   const [copied, setCopied] = useState(false);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(personal.contactEmail);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.contactEmail);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
   };
 
   return (
@@ -45,16 +49,24 @@ export function HeroSection() {
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <button
           onClick={copyEmail}
+          aria-label={copied ? "Email copied to clipboard" : `Copy ${personal.contactEmail}`}
           className="group inline-flex items-center gap-2.5 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-rose-300 dark:hover:border-rose-900 transition-all cursor-pointer shadow-xs"
         >
           <span className="text-rose-500 font-semibold">$</span>
           <span>{personal.contactEmail}</span>
           {copied ? (
-            <Check className="w-3.5 h-3.5 text-emerald-500 ml-1" />
+            <span className="inline-flex items-center gap-1 text-emerald-500 ml-1">
+              <Check className="w-3.5 h-3.5" />
+              <span>Copied!</span>
+            </span>
           ) : (
             <Copy className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200 ml-1 transition-colors" />
           )}
         </button>
+
+        <span className="sr-only" aria-live="polite">
+          {copied ? "Email address copied to clipboard." : ""}
+        </span>
 
         <a
           href={personal.socials.github}
@@ -67,17 +79,16 @@ export function HeroSection() {
           <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
         </a>
 
-        <div className="flex items-center gap-1.5 ml-auto">
-          <a
-            href={personal.socials.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
-            aria-label="LinkedIn"
-          >
-            <LinkedinIcon className="w-4 h-4" />
-          </a>
-        </div>
+        <a
+          href={personal.socials.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-200 hover:border-rose-300 dark:hover:border-rose-900 transition-all cursor-pointer shadow-xs"
+        >
+          <LinkedinIcon className="w-3.5 h-3.5 text-slate-700 dark:text-slate-300" />
+          <span>linkedin/austinmirando</span>
+          <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+        </a>
       </div>
     </section>
   );

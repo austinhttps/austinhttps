@@ -2,14 +2,19 @@
 
 import React, { useState } from "react";
 import { portfolioData, Project } from "@/data/portfolio";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { GithubIcon } from "@/components/SocialIcons";
 
 export function ProjectsSection() {
   const { projects } = portfolioData;
   const [filter, setFilter] = useState<string>("All");
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
-  const tags = ["All", "AI", "TypeScript", "React", "Python", "Leadership"];
+  const tags = ["All", "Cybersecurity", "AI", "TypeScript", "Python", "Systems", "Web", "Leadership"];
+
+  const toggleDetails = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const filteredProjects =
     filter === "All"
@@ -59,7 +64,7 @@ export function ProjectsSection() {
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">
                   <span className="flex items-center gap-2">
-                    <span className="text-rose-400 font-semibold">0{index + 1}</span>
+                    <span className="text-rose-400 font-semibold">{String(index + 1).padStart(2, "0")}</span>
                     <span className="text-slate-300 dark:text-slate-700">•</span>
                     <span>{project.category || (project.featured ? "FEATURED" : "PROJECT")}</span>
                   </span>
@@ -105,6 +110,29 @@ export function ProjectsSection() {
                 <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                   {project.description}
                 </p>
+
+                {project.longDescription && (
+                  <div className="mt-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleDetails(project.id)}
+                      aria-expanded={Boolean(expandedIds[project.id])}
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-rose-500 hover:text-rose-400 transition-colors cursor-pointer"
+                    >
+                      <span>{expandedIds[project.id] ? "Hide architecture" : "Architecture & details"}</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform ${
+                          expandedIds[project.id] ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {expandedIds[project.id] && (
+                      <p className="mt-2.5 pl-3 border-l-2 border-rose-500/40 text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                        {project.longDescription}
+                      </p>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/60 flex flex-wrap gap-1.5 font-mono text-[11px]">
