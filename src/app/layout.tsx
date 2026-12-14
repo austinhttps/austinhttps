@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteTitle = `${portfolioData.personal.name} (@${portfolioData.personal.handle}) — ${portfolioData.personal.headline}`;
-const siteDescription = `${portfolioData.personal.name}'s portfolio: ${portfolioData.personal.headline} based in ${portfolioData.personal.location} (Wake Tech Dual Enrollment). Explore NDR & Encrypted Botnet Fingerprinting, Wazuh SOC Lab, CampusCompass AI, Scribblboard, MiteAI, certifications, and leadership.`;
+const siteDescription = `${portfolioData.personal.name}'s portfolio: ${portfolioData.personal.headline} based in ${portfolioData.personal.location} (Wake Tech Dual Enrollment). Explore NDR & Encrypted Botnet Fingerprinting, CampusCompass AI, Scribblboard, MiteAI, certifications, and leadership.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://austinmirando.com"),

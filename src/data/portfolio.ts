@@ -186,19 +186,6 @@ export const portfolioData: PortfolioData = {
       metrics: "Zeek + Cowrie + HASSH",
     },
     {
-      id: "project-wazuh",
-      title: "Wazuh SOC & SIEM Home Lab",
-      category: "CYBERSECURITY LAB",
-      description:
-        "Reproducible Security Operations Center (SOC) and SIEM home lab built on single-node Wazuh 4.9 and Docker Compose for detection engineering, adversary emulation, and incident response validation.",
-      longDescription:
-        "Containerized mini-SIEM environment mapped to MITRE ATT&CK v14.1 for testing custom detection rules, simulating adversary techniques, and validating automated active-defense workflows.",
-      tags: ["Cybersecurity", "Docker", "SIEM", "Systems"],
-      featured: true,
-      githubUrl: "https://github.com/austinhttps/Wazuh-SOC-Lab",
-      metrics: "Wazuh 4.9 • MITRE ATT&CK",
-    },
-    {
       id: "project-1",
       title: "CampusCompass AI",
       category: "COLLEGIATE AI",

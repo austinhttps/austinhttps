@@ -83,7 +83,6 @@ Collaborative whiteboard web application built with React, Konva, and Yjs CRDT s
 | Project | Category | Summary | Links |
 | :--- | :--- | :--- | :--- |
 | **NDR & Encrypted Botnet Fingerprinting** | Cybersecurity Capstone | Hybrid Cowrie honeypot + passive Zeek/HASSH NDR system detecting automated botnets from encrypted metadata. | [GitHub](https://github.com/austinhttps/ndrcapstone) |
-| **Wazuh SOC & SIEM Home Lab** | Cybersecurity Lab | Reproducible single-node Wazuh 4.9 + Docker Compose SOC/SIEM lab mapped to MITRE ATT&CK v14.1. | [GitHub](https://github.com/austinhttps/Wazuh-SOC-Lab) |
 | **CampusCompass AI** | Collegiate AI (`Sept–Nov 2026`) | AI academic planning tool built at Wake Tech turning course syllabi and shift schedules into weekly study plans. | [Live Showcase](https://campuscompass-ai.github.io/campuscompass-ai/) |
 | **RoboUI** | Hackathon (`Oct 2026`) | On-device sketch-to-code web generator built during Hacktoberfest Hack Day Raleigh at NC State. | [GitHub](https://github.com/austinhttps/roboui) · [MLH Submission](https://www.mlh.com/events/hacktoberfest-hack-day-raleigh-x-hack_ncstate-applied-ai-club-at-nc-state/submissions/01a19342-a9d6-7c5a-0037-d4288f555f3a) |
 | **MiteAI** | Open Source | Native Windows assistant for running local LLMs and an on-device private knowledge base with zero telemetry. | [GitHub](https://github.com/austinhttps/miteai) |
