@@ -54,16 +54,6 @@ export interface SkillCategory {
   skills: { name: string; level?: string; icon?: string }[];
 }
 
-export interface BlogPost {
-  id: string;
-  title: string;
-  snippet: string;
-  date: string;
-  readTime: string;
-  tags: string[];
-  url?: string;
-}
-
 export interface PortfolioData {
   personal: {
     name: string;
@@ -87,7 +77,6 @@ export interface PortfolioData {
   awards: Award[];
   experience: Experience[];
   education: Education[];
-  blogPosts: BlogPost[];
 }
 
 export const portfolioData: PortfolioData = {
@@ -492,35 +481,6 @@ export const portfolioData: PortfolioData = {
       period: "Expected May 2027",
       details:
         "Completed concurrently alongside Dual Enrollment coursework at Wake Technical Community College.",
-    },
-  ],
-  blogPosts: [
-    {
-      id: "post-1",
-      title: "Building Privacy-First AI on Local Hardware",
-      snippet: "Architectural patterns for running on-device inference with zero cloud data leaks, telemetry isolation, and local vector retrieval.",
-      date: "Nov 2026",
-      readTime: "5 min read",
-      tags: ["AI", "Security", "Privacy"],
-      url: "#",
-    },
-    {
-      id: "post-2",
-      title: "Real-Time Canvas Collaboration with CRDTs & Yjs",
-      snippet: "Lessons learned while building ScribblBoard: handling latency compensation, conflict-free state resolution, and local-first persistence.",
-      date: "Aug 2026",
-      readTime: "7 min read",
-      tags: ["WebSockets", "CRDT", "React"],
-      url: "#",
-    },
-    {
-      id: "post-3",
-      title: "Essential Defensive Tactics for Modern Web Applications",
-      snippet: "A practical breakdown of Content Security Policy (CSP), sanitize pipelines, and header hardening in Next.js App Router applications.",
-      date: "Apr 2026",
-      readTime: "6 min read",
-      tags: ["Cybersecurity", "Next.js", "AppSec"],
-      url: "#",
     },
   ],
 };

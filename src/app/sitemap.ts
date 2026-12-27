@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getArticles } from "@/lib/articles";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = await getArticles();
   return [
     {
       url: "https://austinmirando.com",
@@ -8,5 +10,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: "https://austinmirando.com/writing",
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...articles.map((article) => ({
+      url: `https://austinmirando.com/writing/${article.slug}`,
+      lastModified: new Date(`${article.date}T00:00:00Z`),
+      changeFrequency: "yearly" as const,
+      priority: 0.7,
+    })),
   ];
 }
