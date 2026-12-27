@@ -7,7 +7,7 @@ import path from "node:path";
 export interface Article {
   slug: string;
   title: string;
-  author: string;
+  authors: string[];
   date: string;
   summary: string;
   tags: string[];
@@ -23,6 +23,14 @@ function parseScalar(value: string): string {
   return quote === "'" ? inner.replace(/''/g, "'") : inner.replace(/\\"/g, "\"").replace(/\\\\/g, "\\");
 }
 
+function parseAuthors(value: string): string[] {
+  const trimmed = value.trim();
+  const values = trimmed.startsWith("[") && trimmed.endsWith("]")
+    ? trimmed.slice(1, -1).split(",")
+    : [trimmed];
+  return values.map((author) => parseScalar(author.trim())).filter(Boolean);
+}
+
 function parseArticle(slug: string, raw: string): Article {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
   if (!match) throw new Error(`Article ${slug} is missing YAML frontmatter.`);
@@ -34,19 +42,24 @@ function parseArticle(slug: string, raw: string): Article {
   }
 
   const title = fields.get("title");
-  const author = fields.get("author");
+  const authorsValue = fields.get("authors") ?? fields.get("author") ?? "";
+  const authors = parseAuthors(authorsValue);
   const date = fields.get("date");
   const summary = fields.get("summary");
   const tagsValue = fields.get("tags") ?? "[]";
   const tags = tagsValue.replace(/^\[|\]$/g, "").split(",").map((tag) => tag.trim()).filter(Boolean);
-  if (!title || !author || !date || !summary) {
-    throw new Error(`Article ${slug} must define title, author, date, and summary.`);
+  if (!title || authors.length === 0 || !date || !summary) {
+    throw new Error(`Article ${slug} must define title, at least one author, date, and summary.`);
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
     throw new Error(`Article ${slug} has an invalid date: ${date}`);
   }
 
-  return { slug, title, author, date, summary, tags, content: match[2].trim() };
+  return { slug, title, authors, date, summary, tags, content: match[2].trim() };
+}
+
+export function formatAuthors(authors: string[]): string {
+  return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(authors);
 }
 
 export async function getArticles(): Promise<Article[]> {

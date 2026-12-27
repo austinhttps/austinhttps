@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { getArticles } from "@/lib/articles";
+import { formatAuthors, getArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Writing — Austin Mirando",
@@ -27,7 +27,7 @@ export default async function WritingPage() {
             {articles.map((article) => (
               <article key={article.slug} className="py-7">
                 <p className="mb-2 font-mono text-xs text-slate-500">
-                  <span>By {article.author}</span><span className="px-2">·</span>
+                  <span>By {formatAuthors(article.authors)}</span><span className="px-2">·</span>
                   <time dateTime={article.date}>{new Date(`${article.date}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
                   <span className="px-2">·</span>{Math.max(1, Math.ceil(article.content.split(/\s+/).length / 220))} min read
                 </p>

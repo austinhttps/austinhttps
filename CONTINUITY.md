@@ -6,6 +6,9 @@
 - [TOOL] 2026-12-27T20:04Z — Vercel build for commit `0e01984` failed after compilation/typecheck: empty `generateStaticParams` for `/writing/[slug]` conflicts with `cacheComponents: true`. Local build separately stopped earlier on unavailable Google Fonts network access.
 - [CODE] 2026-12-27T20:11Z — Article index uses `use cache` and `cacheLife("max")` so homepage prerendering reads the Markdown index under Cache Components. Article frontmatter requires `author`, displayed in byline and Open Graph metadata.
 - [TOOL] 2026-12-27T20:12Z — Vercel deployment for `677beee` is READY and `/writing` returns HTTP 200. Lint and TypeScript pass; the local build remains blocked by unavailable Google Fonts network access.
+- [USER] 2026-12-27T20:15Z — Article authors should support multiple contributors when a post is collaborative.
+- [CODE] 2026-12-27T20:15Z — Article frontmatter now accepts one or more names in an `authors` array; the listing, byline, and Open Graph metadata render all names.
+- [TOOL] 2026-12-27T20:15Z — Lint and TypeScript pass after multi-author support.
 
 ## Done (recent)
 - [CODE] 2026-12-27T19:57Z — Added Markdown article index, pages, metadata, sitemap URLs, homepage preview, and author instructions in `content/articles/_README.md`.
