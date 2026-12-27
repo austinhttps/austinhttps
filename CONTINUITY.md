@@ -9,6 +9,9 @@
 - [USER] 2026-12-27T20:15Z — Article authors should support multiple contributors when a post is collaborative.
 - [CODE] 2026-12-27T20:15Z — Article frontmatter now accepts one or more names in an `authors` array; the listing, byline, and Open Graph metadata render all names.
 - [TOOL] 2026-12-27T20:15Z — Lint and TypeScript pass after multi-author support.
+- [USER] 2026-12-27T20:47Z — Writing should be its own homepage section; requested card layouts for projects, experience, education, credentials/honors, and articles to save space.
+- [CODE] 2026-12-27T20:47Z — Added standalone Education and Articles sections, moved experience/education apart, changed requested content feeds to responsive card grids, and added Education/Writing dock links.
+- [TOOL] 2026-12-27T20:47Z — Lint and TypeScript pass after homepage restructuring.
 
 ## Done (recent)
 - [CODE] 2026-12-27T19:57Z — Added Markdown article index, pages, metadata, sitemap URLs, homepage preview, and author instructions in `content/articles/_README.md`.

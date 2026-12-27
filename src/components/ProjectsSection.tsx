@@ -54,12 +54,11 @@ export function ProjectsSection() {
           </div>
         </div>
 
-        {/* Editorial Feed (Adam Perlis "Launched/Building" + Akash Soti detail rows) */}
-        <div className="space-y-6">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {filteredProjects.map((project: Project, index: number) => (
             <div
               key={project.id}
-              className="group relative p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 hover:border-rose-300 dark:hover:border-rose-900/80 transition-all shadow-xs flex flex-col justify-between"
+              className="group relative flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:border-rose-300 dark:border-slate-800/80 dark:bg-slate-900/60 dark:hover:border-rose-900/80 sm:p-6"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-3">
@@ -107,7 +106,7 @@ export function ProjectsSection() {
                   </div>
                 </div>
 
-                <p className="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {project.description}
                 </p>
 

@@ -1,10 +1,7 @@
-"use client";
-
-import React from "react";
-import { portfolioData, Experience } from "@/data/portfolio";
+import { portfolioData, type Experience } from "@/data/portfolio";
 
 export function ExperienceSection() {
-  const { experience, education } = portfolioData;
+  const { experience } = portfolioData;
 
   return (
     <section id="experience" className="py-20 border-t border-rose-100/70 dark:border-rose-950/40">
@@ -17,12 +14,11 @@ export function ExperienceSection() {
           Work Experience
         </h2>
 
-        {/* Dense, High-Signal Ledger (Akash Soti + Adam Perlis resume layout) */}
-        <div className="space-y-8">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {experience.map((item: Experience) => (
             <div
               key={item.id}
-              className="p-6 sm:p-7 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 shadow-xs"
+              className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800/80 dark:bg-slate-900/60 sm:p-6"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
                 <div>
@@ -43,7 +39,7 @@ export function ExperienceSection() {
                 {item.description.map((point, idx) => (
                   <li
                     key={idx}
-                    className="text-sm text-slate-600 dark:text-slate-300 flex items-start gap-2.5 leading-relaxed"
+                    className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
                   >
                     <span className="text-rose-400 font-mono text-xs mt-0.5">→</span>
                     <span>{point}</span>
@@ -64,31 +60,6 @@ export function ExperienceSection() {
             </div>
           ))}
 
-          {/* Education Row */}
-          <div className="pt-4 text-xs font-mono text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-            Education
-          </div>
-          {education.map((edu) => (
-            <div
-              key={edu.id}
-              className="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm"
-            >
-              <div>
-                <span className="font-bold text-slate-900 dark:text-white">
-                  {edu.degree}
-                </span>
-                <span className="text-slate-400"> — {edu.institution}</span>
-                {edu.details && (
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                    {edu.details}
-                  </p>
-                )}
-              </div>
-              <span className="font-mono text-xs text-slate-500 dark:text-slate-400 shrink-0">
-                {edu.period}
-              </span>
-            </div>
-          ))}
         </div>
       </div>
     </section>
