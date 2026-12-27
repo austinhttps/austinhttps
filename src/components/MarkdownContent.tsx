@@ -28,6 +28,41 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
   return nodes;
 }
 
+function splitTableRow(row: string): string[] {
+  let source = row.trim();
+  if (source.startsWith("|")) source = source.slice(1);
+  if (source.endsWith("|") && !source.endsWith("\\|")) source = source.slice(0, -1);
+
+  const cells: string[] = [];
+  let cell = "";
+  for (let index = 0; index < source.length; index++) {
+    const character = source[index];
+    if (character === "\\" && source[index + 1] === "|") {
+      cell += "|";
+      index++;
+    } else if (character === "|") {
+      cells.push(cell.trim());
+      cell = "";
+    } else {
+      cell += character;
+    }
+  }
+  cells.push(cell.trim());
+  return cells;
+}
+
+function isTableSeparator(row: string): boolean {
+  return row.includes("|") && splitTableRow(row).every((cell) => /^:?-{3,}:?$/.test(cell));
+}
+
+function tableAlignment(separator: string): "left" | "center" | "right" {
+  const left = separator.startsWith(":");
+  const right = separator.endsWith(":");
+  if (left && right) return "center";
+  if (right) return "right";
+  return "left";
+}
+
 export function MarkdownContent({ content }: { content: string }) {
   const lines = content.split(/\r?\n/);
   const blocks: ReactNode[] = [];
@@ -52,7 +87,8 @@ export function MarkdownContent({ content }: { content: string }) {
     listType = undefined;
   };
 
-  for (const line of lines) {
+  for (let lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+    const line = lines[lineIndex];
     if (line.trimStart().startsWith("```")) {
       flushParagraph();
       flushList();
@@ -64,6 +100,49 @@ export function MarkdownContent({ content }: { content: string }) {
     }
     if (code) { code.push(line); continue; }
     if (!line.trim()) { flushParagraph(); flushList(); continue; }
+
+    const separatorLine = lines[lineIndex + 1];
+    if (line.includes("|") && separatorLine && isTableSeparator(separatorLine)) {
+      flushParagraph();
+      flushList();
+      const headers = splitTableRow(line);
+      const alignments = splitTableRow(separatorLine).map(tableAlignment);
+      const rows: string[][] = [];
+      lineIndex += 2;
+      while (lineIndex < lines.length && lines[lineIndex].trim() && lines[lineIndex].includes("|")) {
+        rows.push(splitTableRow(lines[lineIndex]));
+        lineIndex++;
+      }
+      lineIndex--;
+      const tableKey = blockIndex++;
+      blocks.push(
+        <div key={`table-${tableKey}`} className="overflow-x-auto rounded-xl border border-slate-800">
+          <table className="w-full min-w-max border-collapse text-left text-sm">
+            <thead className="bg-slate-800/70 text-slate-100">
+              <tr>
+                {headers.map((header, cellIndex) => (
+                  <th key={cellIndex} scope="col" style={{ textAlign: alignments[cellIndex] ?? "left" }} className="border-b border-slate-700 px-4 py-3 font-semibold">
+                    {inline(header, `table-${tableKey}-header-${cellIndex}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, rowIndex) => (
+                <tr key={rowIndex} className="odd:bg-slate-900/30">
+                  {headers.map((_, cellIndex) => (
+                    <td key={cellIndex} style={{ textAlign: alignments[cellIndex] ?? "left" }} className="border-b border-slate-800 px-4 py-3 align-top text-slate-300">
+                      {inline(row[cellIndex] ?? "", `table-${tableKey}-row-${rowIndex}-cell-${cellIndex}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
 
     const heading = line.match(/^(#{1,4})\s+(.+)$/);
     if (heading) {
