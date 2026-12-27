@@ -10,11 +10,15 @@ import { portfolioData } from "@/data/portfolio";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+  fallback: ["Arial", "Helvetica", "sans-serif"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  fallback: ["Consolas", "Monaco", "monospace"],
 });
 
 const siteTitle = `${portfolioData.personal.name} (@${portfolioData.personal.handle}) — ${portfolioData.personal.headline}`;

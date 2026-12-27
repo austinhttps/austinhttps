@@ -18,6 +18,9 @@
 - [USER] 2026-12-27T22:00Z — Article Markdown should support tables.
 - [CODE] 2026-12-27T22:00Z — `MarkdownContent` recognizes pipe tables, escaped pipes, inline formatting, and column alignment; publishing guide lists tables as supported.
 - [TOOL] 2026-12-27T22:00Z — Lint and TypeScript pass; local production build remains blocked fetching Google Fonts.
+- [USER] 2026-12-27T22:18Z — Main homepage heading is not visible in some browsers; requested a font fix.
+- [CODE] 2026-12-27T22:18Z — Added explicit system font fallback stacks and swap display for Geist sans and mono; global body stack falls back to Arial/Helvetica/sans-serif.
+- [TOOL] 2026-12-27T22:18Z — Lint and TypeScript pass; local build remains blocked fetching Google Fonts at build time.
 
 ## Done (recent)
 - [CODE] 2026-12-27T19:57Z — Added Markdown article index, pages, metadata, sitemap URLs, homepage preview, and author instructions in `content/articles/_README.md`.
