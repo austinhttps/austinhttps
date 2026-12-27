@@ -1,5 +1,5 @@
 ---
-title: "Article title"
+title: "CampusCompassAI - Community Impact via AI Project Submission @ Wake Tech"
 authors: ["Austin Mirando"]
 date: "2026-12-27"
 summary: "Several course syllabi, changing work shifts, and a week that still has only 168 hours."
