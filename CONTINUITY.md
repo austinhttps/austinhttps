@@ -13,7 +13,8 @@
 - [CODE] 2026-12-27T20:47Z — Added standalone Education and Articles sections, moved experience/education apart, changed requested content feeds to responsive card grids, and added Education/Writing dock links.
 - [TOOL] 2026-12-27T20:47Z — Lint and TypeScript pass after homepage restructuring.
 - [TOOL] 2026-12-27T21:26Z — Vercel deployment `dpl_CXp4VYQH1Piyxt7NCmw2tixZqb82` failed because `content/articles/oparrow26.md` used malformed date `2026-08-`.
-- [CODE] 2026-12-27T21:26Z — Corrected the article to month-precision `2026-08`; date validation/rendering now accepts month or full-day precision. Lint and TypeScript pass; Vercel verification pending.
+- [CODE] 2026-12-27T21:26Z — Corrected the article to month-precision `2026-08`; date validation/rendering now accepts month or full-day precision. Lint and TypeScript pass.
+- [TOOL] 2026-12-27T21:28Z — Vercel deployment for `a1f4031` is READY; `/writing/oparrow26` returns HTTP 200 and displays “August 2026.”
 
 ## Done (recent)
 - [CODE] 2026-12-27T19:57Z — Added Markdown article index, pages, metadata, sitemap URLs, homepage preview, and author instructions in `content/articles/_README.md`.
