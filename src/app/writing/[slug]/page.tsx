@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { MarkdownContent } from "@/components/MarkdownContent";
-import { formatAuthors, getArticle, getArticles } from "@/lib/articles";
+import { formatArticleDate, formatAuthors, getArticle, getArticles } from "@/lib/articles";
 
 type ArticlePageProps = { params: Promise<{ slug: string }> };
 
@@ -21,7 +21,13 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     title: `${article.title} — Austin Mirando`,
     description: article.summary,
     alternates: { canonical: `/writing/${article.slug}` },
-    openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.date, authors: article.authors },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.summary,
+      ...(article.date.length === 10 ? { publishedTime: article.date } : {}),
+      authors: article.authors,
+    },
   };
 }
 
@@ -29,8 +35,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = await getArticle(slug);
   if (!article) notFound();
-  const date = new Date(`${article.date}T00:00:00Z`);
-
   return (
     <article className="min-h-screen border-t border-rose-950/40 px-4 pb-24 pt-28 sm:px-6">
       <div className="mx-auto max-w-3xl">
@@ -43,7 +47,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <p className="mb-5 text-lg leading-7 text-slate-400">{article.summary}</p>
           <p className="font-mono text-xs text-slate-500">
             <span>By {formatAuthors(article.authors)}</span><span className="px-2">·</span>
-            <time dateTime={article.date}>{date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
+            <time dateTime={article.date}>{formatArticleDate(article.date)}</time>
             <span className="px-2">·</span>{Math.max(1, Math.ceil(article.content.split(/\s+/).length / 220))} min read
           </p>
         </header>

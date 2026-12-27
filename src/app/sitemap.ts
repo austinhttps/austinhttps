@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...articles.map((article) => ({
       url: `https://austinmirando.com/writing/${article.slug}`,
-      lastModified: new Date(`${article.date}T00:00:00Z`),
+      ...(article.date.length === 10 ? { lastModified: new Date(`${article.date}T00:00:00Z`) } : {}),
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),

@@ -1,7 +1,7 @@
 ---
 title: "Operation Arrow 2026 Recap"
 authors: ["Austin Mirando"]
-date: "2026-08-"
+date: "2026-08"
 summary: "Serving on OpArrow '26 staff provided plenty of life lessons and learning opportunties."
 tags: [Scouting, Journal]
 ---

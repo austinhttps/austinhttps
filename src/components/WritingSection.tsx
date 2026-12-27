@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { formatAuthors, getArticles } from "@/lib/articles";
+import { formatArticleDate, formatAuthors, getArticles } from "@/lib/articles";
 
 export async function WritingSection() {
   const articles = (await getArticles()).slice(0, 3);
@@ -28,7 +28,7 @@ export async function WritingSection() {
                 </div>
                 <h3 className="font-bold leading-snug text-slate-900 transition-colors group-hover:text-rose-600 dark:text-white dark:group-hover:text-rose-300">{article.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600 dark:text-slate-400">{article.summary}</p>
-                <p className="mt-auto pt-4 font-mono text-[10px] text-slate-500">{formatAuthors(article.authors)} · {article.date}</p>
+                <p className="mt-auto pt-4 font-mono text-[10px] text-slate-500">{formatAuthors(article.authors)} · {formatArticleDate(article.date)}</p>
               </Link>
             ))}
           </div>

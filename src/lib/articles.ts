@@ -51,7 +51,11 @@ function parseArticle(slug: string, raw: string): Article {
   if (!title || authors.length === 0 || !date || !summary) {
     throw new Error(`Article ${slug} must define title, at least one author, date, and summary.`);
   }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) {
+  const hasDay = /^\d{4}-\d{2}-\d{2}$/.test(date);
+  const hasMonth = /^\d{4}-\d{2}$/.test(date);
+  const isoDate = hasMonth ? `${date}-01` : date;
+  const parsedDate = new Date(`${isoDate}T00:00:00Z`);
+  if ((!hasDay && !hasMonth) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== isoDate) {
     throw new Error(`Article ${slug} has an invalid date: ${date}`);
   }
 
@@ -60,6 +64,14 @@ function parseArticle(slug: string, raw: string): Article {
 
 export function formatAuthors(authors: string[]): string {
   return new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(authors);
+}
+
+export function formatArticleDate(date: string): string {
+  const hasDay = /^\d{4}-\d{2}-\d{2}$/.test(date);
+  const isoDate = date.length === 7 ? `${date}-01` : date;
+  const options: Intl.DateTimeFormatOptions = { year: "numeric", month: "long", timeZone: "UTC" };
+  if (hasDay) options.day = "numeric";
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-US", options);
 }
 
 export async function getArticles(): Promise<Article[]> {
