@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cacheLife } from "next/cache";
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 
@@ -49,6 +50,9 @@ function parseArticle(slug: string, raw: string): Article {
 }
 
 export async function getArticles(): Promise<Article[]> {
+  "use cache";
+  cacheLife("max");
+
   const files = (await readdir(articleDirectory)).filter((file) => file.endsWith(".md") && !file.startsWith("_"));
   const articles = await Promise.all(files.map(async (file) => {
     const slug = file.slice(0, -3);
