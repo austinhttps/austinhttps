@@ -7,10 +7,11 @@ Add YAML frontmatter at the top of each file:
 ```yaml
 ---
 title: "Article title"
+author: "Austin Mirando"
 date: "2026-12-27"
 summary: "A short description for the article list and search previews."
 tags: [Cybersecurity, AI]
 ---
 ```
 
-Write the body in Markdown. Supported formatting includes headings, paragraphs, bullet and numbered lists, blockquotes, links, inline code, and fenced code blocks. Commit and push the file to publish it with the site. Copy `_template.md` to get started; files beginning with `_` are ignored by the publishing index.
+Write the body in Markdown. Supported formatting includes headings, paragraphs, bullet and numbered lists, blockquotes, links, inline code, and fenced code blocks. The `author` field is required and appears in the article byline and metadata. Commit and push the file to publish it with the site. Copy `_template.md` to get started; files beginning with `_` are ignored by the publishing index.

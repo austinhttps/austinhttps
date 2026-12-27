@@ -1,5 +1,6 @@
 ---
 title: "Article title"
+author: "Austin Mirando"
 date: "2026-12-27"
 summary: "A short description that helps readers decide whether to open the article."
 tags: [Cybersecurity, Notes]

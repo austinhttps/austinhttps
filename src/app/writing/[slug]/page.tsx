@@ -8,7 +8,9 @@ import { getArticle, getArticles } from "@/lib/articles";
 type ArticlePageProps = { params: Promise<{ slug: string }> };
 
 export async function generateStaticParams() {
-  return (await getArticles()).map(({ slug }) => ({ slug }));
+  const articles = await getArticles();
+  if (articles.length) return articles.map(({ slug }) => ({ slug }));
+  return [{ slug: "__article_build_placeholder__" }];
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
@@ -19,7 +21,7 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     title: `${article.title} — Austin Mirando`,
     description: article.summary,
     alternates: { canonical: `/writing/${article.slug}` },
-    openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.date },
+    openGraph: { type: "article", title: article.title, description: article.summary, publishedTime: article.date, authors: [article.author] },
   };
 }
 
@@ -40,6 +42,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <h1 className="mb-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">{article.title}</h1>
           <p className="mb-5 text-lg leading-7 text-slate-400">{article.summary}</p>
           <p className="font-mono text-xs text-slate-500">
+            <span>By {article.author}</span><span className="px-2">·</span>
             <time dateTime={article.date}>{date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>
             <span className="px-2">·</span>{Math.max(1, Math.ceil(article.content.split(/\s+/).length / 220))} min read
           </p>
