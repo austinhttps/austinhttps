@@ -345,7 +345,7 @@ export const portfolioData: PortfolioData = {
       id: "cert-8",
       name: "CompTIA Tech+",
       issuer: "CompTIA",
-      issueDate: "In Progress",
+      issueDate: "Completed",
     },
     {
       id: "cert-9",
