@@ -95,6 +95,7 @@ Collaborative whiteboard web application built with React, Konva, and Yjs CRDT s
 ## `05 // certifications_&_awards`
 
 **Completed Certifications**
+- **CompTIA** — Tech+
 - **IBM** — Cybersecurity Fundamentals
 - **IBM** — AI Literacy
 - **Cisco** — Introduction to Cybersecurity
@@ -102,7 +103,7 @@ Collaborative whiteboard web application built with React, Konva, and Yjs CRDT s
 - **PADI** — Rescue Scuba Diver
 
 **In Progress**
-- **CompTIA** — Security+, Network+, Tech+
+- **CompTIA** — Network+, A+, Security+
 - **Cisco** — CCST Cybersecurity
 - **HarvardX** — CS50 Cybersecurity
 
